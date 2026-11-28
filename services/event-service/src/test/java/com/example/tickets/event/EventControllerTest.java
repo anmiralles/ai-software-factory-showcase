@@ -3,6 +3,7 @@ package com.example.tickets.event;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
+import jakarta.validation.ConstraintViolationException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
@@ -75,6 +76,8 @@ class EventControllerTest {
         assertThat(result.getBody().availableTickets()).isEqualTo(4998);
     }
 
+    
+
     @Test
     void reserveTickets_eventNotFound_throws404() {
         when(repository.findById(999L)).thenReturn(Optional.empty());
@@ -97,6 +100,8 @@ class EventControllerTest {
             assertThat(ex.getStatusCode().value()).isEqualTo(409);
         }
     }
+
+    
 
     @Test
     void releaseTickets_success_returns204AndIncreasesAvailability() {
