@@ -283,6 +283,38 @@ class BookingControllerTest {
     }
 
     @Test
+    void createBooking_customerNameTooShort_returns400() throws Exception {
+        String requestBody = """
+                {
+                    "eventId": 1,
+                    "customerName": "A",
+                    "tickets": 2
+                }
+                """;
+        mockMvc.perform(post("/api/bookings")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(requestBody))
+                .andExpect(status().isBadRequest())
+                .andExpect(content().contentType("application/problem+json"));
+    }
+
+    @Test
+    void createBooking_customerNameTooLong_returns400() throws Exception {
+        String requestBody = """
+                {
+                    "eventId": 1,
+                    "customerName": "A very long customer name that exceeds the maximum allowed length of one hundred characters, which is the limit for this field in the booking request validation.",
+                    "tickets": 2
+                }
+                """;
+        mockMvc.perform(post("/api/bookings")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(requestBody))
+                .andExpect(status().isBadRequest())
+                .andExpect(content().contentType("application/problem+json"));
+    }
+
+    @Test
     void createBooking_invalidRequest_returns400() throws Exception {
         String requestBody = """
                 {
