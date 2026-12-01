@@ -30,7 +30,9 @@ class ExpiryService {
     }
 
     int expireOverdueBookings() {
-        LocalDateTime cutoff = LocalDateTime.now(clock);
+        // Ensure Clock is not null when called from scheduled context
+        Clock safeClock = clock != null ? clock : Clock.systemUTC();
+        LocalDateTime cutoff = LocalDateTime.now(safeClock);
         List<Booking> overdue = bookingRepository.findByStatusAndExpiresAtBefore(
                 Booking.Status.PENDING_PAYMENT, cutoff);
         int expired = 0;

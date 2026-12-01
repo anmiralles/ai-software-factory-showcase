@@ -42,11 +42,15 @@ mvn -B verify
 mvn spring-boot:run -pl services/event-service
 ```
 
+The event service will listen on port `8081`.
+
 ### Booking Service
 
 ```bash
 mvn spring-boot:run -pl services/booking-service
 ```
+
+The booking service will listen on port `8082`.
 
 ### Frontend
 
